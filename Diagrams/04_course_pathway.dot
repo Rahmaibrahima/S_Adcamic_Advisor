@@ -1,0 +1,26 @@
+digraph G { rankdir=LR; graph [fontname="Helvetica" pad=0.3 nodesep=0.3 ranksep=0.7]; node [fontname="Helvetica" shape=box style="rounded,filled" fontsize=10.5]; edge [color="#555555"];
+"ProgrammingI" [label="CS101\nProgramming I" fillcolor="#dde9fb" penwidth=2.2];
+"CalculusI" [label="MATH101\nCalculus I" fillcolor="#fff1d6" penwidth=2.2];
+"DiscreteMath" [label="MATH102\nDiscrete Mathematics" fillcolor="#fff1d6" penwidth=2.2];
+"ProgrammingII" [label="CS102\nProgramming II" fillcolor="#dde9fb" penwidth=2.2];
+"DataStructures" [label="CS201\nData Structures" fillcolor="#dde9fb" penwidth=2.2];
+"Algorithms" [label="CS301\nAlgorithms" fillcolor="#dde9fb" penwidth=2.2];
+"ProbabilityStatistics" [label="MATH201\nProbability and Statistics" fillcolor="#fff1d6" penwidth=2.2];
+"DatabaseSystems" [label="IS201\nDatabase Systems" fillcolor="#dcf5e3" penwidth=2.2];
+"AdvancedDatabases" [label="IS301\nAdvanced Databases" fillcolor="#dcf5e3" penwidth=2.2];
+"ComputerNetworks" [label="IT201\nComputer Networks" fillcolor="#dcf5e3" penwidth=2.2];
+"ArtificialIntelligence" [label="CS302\nArtificial Intelligence" fillcolor="#dde9fb" style="rounded,filled,dashed"];
+"NetworkSecurity" [label="IT301\nNetwork Security" fillcolor="#dcf5e3" style="rounded,filled,dashed"];
+"ProgrammingI" -> "ProgrammingII";
+"DiscreteMath" -> "DataStructures";
+"ProgrammingII" -> "DataStructures";
+"DataStructures" -> "Algorithms";
+"ProbabilityStatistics" -> "Algorithms";
+"CalculusI" -> "ProbabilityStatistics";
+"ProgrammingII" -> "DatabaseSystems";
+"DatabaseSystems" -> "AdvancedDatabases";
+"ProgrammingI" -> "ComputerNetworks";
+"Algorithms" -> "ArtificialIntelligence";
+"ComputerNetworks" -> "NetworkSecurity";
+legend [shape=plaintext style="" label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#dde9fb">Computer Science dept</td><td bgcolor="#dcf5e3">IT dept</td><td bgcolor="#fff1d6">Mathematics dept</td></tr><tr><td colspan="3">Bold border = CoreCourse (inferred) · Dashed = elective · Arrow = hasPrerequisite</td></tr></table>>];
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "Q1",
+    "question": "Which students are at academic risk?",
+    "dl_query": "AcademicRisk",
+    "answer": [
+      "Sara"
+    ]
+  },
+  {
+    "id": "Q2",
+    "question": "Who is eligible to register for Algorithms?",
+    "dl_query": "isEligibleFor value Algorithms",
+    "answer": [
+      "Mariam",
+      "Omar"
+    ]
+  },
+  {
+    "id": "Q3",
+    "question": "Which courses are recommended for Ahmed?",
+    "dl_query": "recommendedFor value Ahmed",
+    "answer": [
+      "ComputerNetworks",
+      "ProbabilityStatistics",
+      "ProgrammingII"
+    ]
+  },
+  {
+    "id": "Q4",
+    "question": "Which students can graduate (completed all requirements of their program)?",
+    "dl_query": "GraduationCandidate",
+    "answer": [
+      "Omar",
+      "Youssef"
+    ]
+  },
+  {
+    "id": "Q5",
+    "question": "Which courses does Programming I eventually unlock (academic pathway)?",
+    "dl_query": "Course and requiresPriorCourse value ProgrammingI",
+    "answer": [
+      "AdvancedDatabases",
+      "Algorithms",
+      "ArtificialIntelligence",
+      "ComputerNetworks",
+      "DataStructures",
+      "DatabaseSystems",
+      "NetworkSecurity",
+      "ProgrammingII"
+    ]
+  },
+  {
+    "id": "Q6",
+    "question": "Which advisors must follow up an at-risk student?",
+    "dl_query": "AcademicAdvisor and advises some AcademicRisk",
+    "answer": [
+      "Dr_Hassan"
+    ]
+  },
+  {
+    "id": "Q7",
+    "question": "Which students have an outstanding failure in a core course?",
+    "dl_query": "Student and hasFailedCourse some CoreCourse",
+    "answer": [
+      "Sara"
+    ]
+  },
+  {
+    "id": "Q8",
+    "question": "Which students studied in the IT department (property chain)?",
+    "dl_query": "studiedInDepartment value Dept_InformationTechnology",
+    "answer": [
+      "Nour",
+      "Youssef"
+    ]
+  },
+  {
+    "id": "Q9",
+    "question": "Which courses are gateway courses (unlock at least one other course)?",
+    "dl_query": "GatewayCourse",
+    "answer": [
+      "Algorithms",
+      "CalculusI",
+      "ComputerNetworks",
+      "DataStructures",
+      "DatabaseSystems",
+      "DiscreteMath",
+      "ProbabilityStatistics",
+      "ProgrammingI",
+      "ProgrammingII"
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "Which CS students passed Programming I but have NOT passed Programming II? (closed records only \u2013 OWA)",
+    "dl_query": "ComputerScienceStudent and hasPassedCourse value ProgrammingI and not (hasPassedCourse value ProgrammingII)",
+    "answer": [
+      "Ahmed"
+    ]
+  }
+]

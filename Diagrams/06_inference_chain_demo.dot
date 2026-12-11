@@ -1,0 +1,12 @@
+
+digraph G { rankdir=TB; graph [fontname="Helvetica" fontsize=12 pad=0.3 nodesep=0.4]; node [fontname="Helvetica" shape=box style="rounded,filled" fontsize=10.5]; edge [fontname="Helvetica" fontsize=9];
+ f1 [label="NEW FACT\nAli hasFailedCourse ProgrammingII" fillcolor="#fff1d6" penwidth=2];
+ f2 [label="Asserted\nBSc_InformationSystems requiresCourse ProgrammingII" fillcolor="#eceff3"];
+ f3 [label="Asserted\nAli advisedBy Dr_Laila" fillcolor="#eceff3"];
+ i1 [label="Inferred: ProgrammingII ∈ CoreCourse\n(CoreCourse ≡ Course ⊓ ∃isRequiredBy.AcademicProgram)" fillcolor="#dde9fb"];
+ i2 [label="Inferred: Ali ∈ FailedCoreCourseStudent\n(≡ Student ⊓ ∃hasFailedCourse.CoreCourse)" fillcolor="#dde9fb"];
+ i3 [label="Inferred: Ali ∈ AcademicRisk\n(≡ LowGPAStudent ⊔ FailedCoreCourseStudent)" fillcolor="#fde2e1"];
+ i4 [label="Inferred: Dr_Laila advises Ali  (inverse property)" fillcolor="#dde9fb"];
+ i5 [label="Inferred: Dr_Laila ∈ AdvisorWithAtRiskStudents\n(≡ AcademicAdvisor ⊓ ∃advises.AcademicRisk)" fillcolor="#fde2e1"];
+ f2 -> i1; f1 -> i2; i1 -> i2; i2 -> i3; f3 -> i4; i3 -> i5; i4 -> i5;
+}

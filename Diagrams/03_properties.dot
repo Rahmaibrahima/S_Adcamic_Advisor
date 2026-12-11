@@ -1,0 +1,16 @@
+
+digraph G { rankdir=TB; graph [fontname="Helvetica" fontsize=12 pad=0.3 nodesep=0.6 ranksep=1.1];
+ node [fontname="Helvetica" shape=box style="rounded,filled" fontsize=11]; edge [fontname="Helvetica" fontsize=9];
+ Student [fillcolor="#dde9fb"]; Course [fillcolor="#dcf5e3"]; Department [fillcolor="#fff1d6"];
+ AcademicProgram [fillcolor="#fff1d6"]; AcademicAdvisor [fillcolor="#dde9fb"];
+ Student -> Course [label="hasPassedCourse\nhasFailedCourse"];
+ Student -> Course [label="isEligibleFor (inferred)\nhasRecommendedCourse (inferred)" color="#c0392b" fontcolor="#c0392b" style=dashed];
+ Course -> Course [label="hasPrerequisite ⊑ requiresPriorCourse (transitive)\ninverses: isPrerequisiteOf, unlocksCourse"];
+ Student -> AcademicProgram [label="belongsToProgram (functional)"];
+ AcademicProgram -> Course [label="requiresCourse\n(inverse: isRequiredBy)"];
+ Course -> Department [label="offeredByDepartment (functional)"];
+ AcademicProgram -> Department [label="programOfDepartment"];
+ Student -> AcademicAdvisor [label="advisedBy (functional)\n(inverse: advises)"];
+ Student -> Department [label="studiedInDepartment =\nhasPassedCourse ∘ offeredByDepartment\n(property chain, inferred)" color="#c0392b" fontcolor="#c0392b" style=dashed];
+ dp [shape=note fillcolor="white" label="Data properties\nstudentName, studentID, studentGPA (decimal)\ncourseCode, courseTitle, creditHours, courseSemester"];
+}

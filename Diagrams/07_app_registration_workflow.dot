@@ -1,0 +1,9 @@
+
+digraph G { rankdir=LR; graph [fontname="Helvetica" fontsize=12 pad=0.3]; node [fontname="Helvetica" shape=box style="rounded,filled" fontsize=11]; edge [fontname="Helvetica" fontsize=9];
+ s [label="Student selects\ncourse in app" fillcolor="#eceff3"];
+ r [label="reasoner_service.reason()\nHermiT run" fillcolor="#fde2e1"];
+ d [label="Is  isEligibleFor(student, course)\ninferred?" shape=diamond fillcolor="#fff1d6"];
+ y [label="APPROVED\nshow rule that fired\nadd to registrations" fillcolor="#dcf5e3"];
+ n [label="REJECTED\nlist missing prerequisites" fillcolor="#fde2e1"];
+ s -> r -> d; d -> y [label="yes"]; d -> n [label="no"];
+}

@@ -1,0 +1,21 @@
+
+digraph G { rankdir=TB; graph [fontname="Helvetica" fontsize=13 pad=0.3 nodesep=0.4 ranksep=0.6];
+ node [fontname="Helvetica" shape=box style="rounded,filled" fontsize=11]; edge [fontname="Helvetica" fontsize=9 color="#555555"];
+ subgraph cluster_k { label="Knowledge layer"; style="rounded,dashed"; color="#8899aa";
+   data [label="sample_data.json\n(fictional students,\ncourses, programs)" fillcolor="#eceff3"];
+   build [label="build_ontology.py" fillcolor="#fff1d6"];
+   owl [label="smart_academic_advisor.owl\nOWL 2 ontology\nTBox + ABox" fillcolor="#dde9fb" penwidth=2]; }
+ subgraph cluster_r { label="Reasoning layer"; style="rounded,dashed"; color="#8899aa";
+   prot [label="Protégé 5.x\n(edit, DL Query)" fillcolor="#dcf5e3"];
+   hermit [label="HermiT OWL reasoner\nconsistency + classification\n+ property inference" fillcolor="#fde2e1" penwidth=2];
+   rs [label="reasoner_service.py\n(Owlready2 bridge)" fillcolor="#fff1d6"]; }
+ subgraph cluster_a { label="Application & evaluation layer"; style="rounded,dashed"; color="#8899aa";
+   app [label="Streamlit app (app.py)\nadvisor UI + registration\n+ what-if" fillcolor="#dcf5e3"];
+   tests [label="run_tests.py\n22 test cases" fillcolor="#eceff3"];
+   q [label="run_queries.py\n10 DL queries" fillcolor="#eceff3"];
+   exp [label="export_results.py\ninferred_results.json" fillcolor="#eceff3"]; }
+ data -> build -> owl;
+ owl -> prot [label="open"]; prot -> hermit [label="Start reasoner"];
+ owl -> rs [label="load"]; rs -> hermit [label="sync_reasoner()"]; hermit -> rs [label="inferred facts"];
+ rs -> app; rs -> tests; rs -> q; rs -> exp; exp -> app [style=dashed label="offline fallback"];
+}

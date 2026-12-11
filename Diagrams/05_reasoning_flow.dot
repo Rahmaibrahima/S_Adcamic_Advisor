@@ -1,0 +1,9 @@
+
+digraph G { rankdir=LR; graph [fontname="Helvetica" fontsize=12 pad=0.3 ranksep=0.5]; node [fontname="Helvetica" shape=box style="rounded,filled" fontsize=11]; edge [color="#555555"];
+ a [label="1. Asserted facts (ABox)\nAli hasPassedCourse ProgrammingI\nAli advisedBy Dr_Laila" fillcolor="#eceff3"];
+ b [label="2. Logical axioms (TBox)\nEligibleFor_X ≡ Student ⊓ hasPassedCourse value P…\nAcademicRisk ≡ LowGPA ⊔ FailedCore" fillcolor="#fff1d6"];
+ c [label="3. HermiT\nconsistency check\nclassification\nrealisation" fillcolor="#fde2e1" penwidth=2];
+ d [label="4. Inferred knowledge\nAli ∈ EligibleFor_ProgrammingII\nAli isEligibleFor ProgrammingII" fillcolor="#dde9fb"];
+ e [label="5. Use\nDL Query in Protégé\nStreamlit app decisions\nautomated tests" fillcolor="#dcf5e3"];
+ a -> c; b -> c; c -> d -> e;
+}
